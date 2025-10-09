@@ -1,0 +1,33 @@
+# Requirements for macOS - Speech Translation Pipeline
+# Optimized for Apple Silicon (M1/M2) with MLX support
+
+# Core dependencies
+openai-whisper>=20231117
+gTTS>=2.3.2
+deep-translator>=1.11.4
+soundfile>=0.12.1
+numpy>=1.21.0
+torch>=2.4.0
+torchaudio>=0.9.0
+pathlib>=1.0.1
+
+# macOS specific optimizations
+sounddevice==0.5.0
+lightning-whisper-mlx>=0.0.10
+mlx-lm>=0.14.0
+
+# Additional features
+nltk==3.9.1
+ChatTTS>=0.1.1
+funasr>=1.1.6
+faster-whisper>=1.0.3
+modelscope>=1.17.1
+deepfilternet>=0.5.6
+openai>=1.40.1
+
+# Voice Activity Detection
+torch-audio>=0.1.0
+
+# Audio processing
+librosa>=0.10.0
+scipy>=1.9.0

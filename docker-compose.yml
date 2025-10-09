@@ -1,0 +1,38 @@
+---
+services:
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile}
+    command: 
+      - python3 
+      - s2s_pipeline.py 
+      - --recv_host 
+      - 0.0.0.0 
+      - --send_host 
+      - 0.0.0.0 
+      - --stt-model-size 
+      - base
+      - --translation-target-lang 
+      - en
+      - --tts-language 
+      - en
+      - --mode 
+      - socket
+    expose:
+      - 8000/tcp
+      - 8001/tcp
+    ports:
+      - 8000:8000/tcp
+      - 8001:8001/tcp
+    volumes:
+      - ./cache/:/root/.cache/
+      - ./s2s_pipeline.py:/usr/src/app/s2s_pipeline.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['0']
+              capabilities: [gpu]
